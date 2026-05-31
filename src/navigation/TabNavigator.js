@@ -1,11 +1,12 @@
 import React from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { LayoutDashboard, CheckSquare, Timer, BarChart3 } from 'lucide-react-native';
+import { LayoutDashboard, CheckSquare, Timer, BarChart3, Trophy } from 'lucide-react-native';
 
 import Dashboard from '../screens/Dashboard';
 import Tasks from '../screens/Tasks';
 import FocusTimer from '../screens/FocusTimer';
 import Stats from '../screens/Stats';
+import Achievements from '../screens/Achievements';
 
 const Tab = createBottomTabNavigator();
 
@@ -62,6 +63,15 @@ export default function TabNavigator() {
         options={{ 
           tabBarLabel: 'Stats',
           tabBarIcon: ({ color }) => <BarChart3 color={color} size={22} /> 
+        }}
+      />
+
+      <Tab.Screen 
+        name="Achievements" 
+        component={Achievements}
+        options={{ 
+          tabBarLabel: 'Rewards',
+          tabBarIcon: ({ color }) => <Trophy color={color} size={22} /> 
         }}
       />
     </Tab.Navigator>
